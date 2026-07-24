@@ -1,110 +1,133 @@
 import type { RowDefinition } from "@/types";
 
 /**
- * Browse page rows, in display order.
- * Mirrors the Netflix home-screen shelf structure.
+ * Home-screen rows. Persona `rowOrder` reorders these; it never adds or
+ * removes content, so every persona can reach every fact.
  */
-export const browseRows: RowDefinition[] = [
+export const rows: RowDefinition[] = [
   {
-    id: "featured-achievements",
-    title: "Featured Achievements",
-    kind: "metrics",
-    href: "/highlights",
-  },
-  {
-    id: "career-highlights",
-    title: "Career Highlights",
-    kind: "seasons",
-    href: "/experience",
+    id: "top-picks",
+    title: "Top Picks for You",
+    kind: "caseStudies",
+    items: [
+      "direct-booking-revenue-growth",
+      "paid-lead-generation-efficiency",
+      "occupancy-optimisation",
+      "ai-reporting-automation",
+      "ramadan-campaign",
+    ],
   },
   {
     id: "commercial-growth",
-    title: "Commercial Growth",
-    kind: "projects",
-    items: ["commercial-growth-strategy", "durrani-group-growth", "ota-optimisation"],
-  },
-  {
-    id: "performance-marketing",
-    title: "Performance Marketing",
-    kind: "projects",
-    items: ["meta-lead-generation", "google-ads-performance", "sharjah-national-hotels"],
-  },
-  {
-    id: "google-ads",
-    title: "Google Ads",
-    kind: "projects",
-    items: ["google-ads-performance", "durrani-group-growth", "commercial-growth-strategy"],
-  },
-  {
-    id: "meta-ads",
-    title: "Meta Ads",
-    kind: "projects",
-    items: ["meta-lead-generation", "sharjah-national-hotels"],
-  },
-  {
-    id: "ota-distribution",
-    title: "OTA Distribution",
-    kind: "projects",
-    items: ["holiday-home-distribution", "ota-optimisation"],
-  },
-  {
-    id: "crm-ai-automation",
-    title: "CRM & AI Automation",
-    kind: "projects",
-    items: ["ai-marketing-automation", "meta-lead-generation"],
-  },
-  {
-    id: "revenue-optimisation",
-    title: "Revenue Optimisation",
-    kind: "projects",
-    items: ["ota-optimisation", "commercial-growth-strategy", "holiday-home-distribution"],
-  },
-  {
-    id: "hospitality-projects",
-    title: "Hospitality Projects",
-    kind: "projects",
-    items: ["sharjah-national-hotels", "holiday-home-distribution", "ota-optimisation"],
-  },
-  {
-    id: "marketing-operations",
-    title: "Marketing Operations",
-    kind: "projects",
-    items: ["ai-marketing-automation", "durrani-group-growth"],
+    title: "Commercial Growth Highlights",
+    kind: "achievements",
+    items: [
+      "direct-booking-revenue",
+      "occupancy",
+      "ota-share",
+      "cost-per-lead",
+      "qualified-leads",
+      "reporting-time",
+    ],
+    href: "/achievements",
   },
   {
     id: "professional-experience",
     title: "Professional Experience",
-    kind: "seasons",
+    kind: "experience",
     href: "/experience",
   },
   {
-    id: "technical-skills",
-    title: "Technical Skills",
-    kind: "skills",
-    href: "/skills",
+    id: "ota-revenue",
+    title: "OTA Distribution & Revenue",
+    kind: "caseStudies",
+    items: [
+      "occupancy-optimisation",
+      "direct-booking-revenue-growth",
+      "ota-corporate-distribution",
+    ],
+    href: "/ota-distribution",
   },
   {
-    id: "tools",
-    title: "Tools & Platforms",
-    kind: "tools",
-    href: "/tools",
+    id: "performance-marketing",
+    title: "Performance Marketing",
+    kind: "caseStudies",
+    items: ["paid-lead-generation-efficiency", "ramadan-campaign", "influencer-ugc-programme"],
+    href: "/performance-marketing",
   },
+  {
+    id: "crm-ai",
+    title: "CRM & AI Automation",
+    kind: "caseStudies",
+    items: ["ai-reporting-automation", "paid-lead-generation-efficiency"],
+    href: "/crm-ai-automation",
+  },
+  {
+    id: "leadership-operations",
+    title: "Leadership & Operations",
+    kind: "achievements",
+    items: ["companies", "team", "campaigns", "holiday-homes"],
+    href: "/achievements",
+  },
+  {
+    id: "case-studies",
+    title: "Campaign Case Studies",
+    kind: "caseStudies",
+    href: "/projects",
+  },
+  {
+    id: "creative-social",
+    title: "Creative & Social Media Work",
+    kind: "creative",
+    href: "/creative-work",
+  },
+  {
+    id: "websites-digital",
+    title: "Websites & Digital Projects",
+    kind: "caseStudies",
+    items: ["durrani-social-media", "multi-brand-operations"],
+    href: "/projects",
+  },
+  { id: "tools", title: "Tools I Work With", kind: "tools", href: "/skills" },
   {
     id: "certifications",
-    title: "Recently Released — Certifications",
+    title: "Certifications",
     kind: "certifications",
     href: "/certifications",
   },
+  {
+    id: "education-languages",
+    title: "Education & Languages",
+    kind: "education",
+    href: "/education",
+  },
+  { id: "skills", title: "Skills & Competencies", kind: "skills", href: "/skills" },
+  {
+    id: "continue-exploring",
+    title: "Continue Exploring",
+    kind: "links",
+  },
+  { id: "contact", title: "Contact Anika", kind: "links" },
 ];
 
-/** Top navigation. */
-export const navLinks = [
-  { label: "Home", href: "/browse" },
-  { label: "Highlights", href: "/highlights" },
-  { label: "Experience", href: "/experience" },
-  { label: "Projects", href: "/projects" },
-  { label: "Skills", href: "/skills" },
-  { label: "Tools", href: "/tools" },
-  { label: "Certifications", href: "/certifications" },
-  { label: "Contact", href: "/contact" },
+export const rowsById = rows.reduce<Record<string, RowDefinition>>((acc, r) => {
+  acc[r.id] = r;
+  return acc;
+}, {});
+
+/** Top navigation, mirroring the reference repo's nav model. */
+export const navigationItems = [
+  { label: "Home", to: "/profile" },
+  { label: "Experience", to: "/experience" },
+  { label: "Achievements", to: "/achievements" },
+  { label: "OTA & Revenue", to: "/ota-distribution" },
+  { label: "Performance", to: "/performance-marketing" },
+  { label: "CRM & AI", to: "/crm-ai-automation" },
+  { label: "Projects", to: "/projects" },
+  { label: "Creative", to: "/creative-work" },
+  { label: "Skills", to: "/skills" },
+  { label: "Certifications", to: "/certifications" },
+  { label: "Education", to: "/education" },
+  { label: "Ask Anika", to: "/ask-anika" },
+  { label: "Contact", to: "/contact" },
 ];
