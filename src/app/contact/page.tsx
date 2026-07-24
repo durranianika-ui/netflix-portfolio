@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Portrait } from "@/components/contact/Portrait";
 import { profile, languages } from "@/data/profile";
+import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -123,7 +124,7 @@ export default function ContactPage() {
                   </a>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <a href={profile.resumePath} download>
+                  <a href={asset(profile.resumePath)} download>
                     <Download className="size-4" /> Download Resume
                   </a>
                 </Button>

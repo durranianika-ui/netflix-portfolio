@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
 import { navLinks } from "@/data/rows";
 import { profile } from "@/data/profile";
+import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -68,7 +69,7 @@ export function Navbar() {
 
           <div className="ml-auto flex items-center gap-3">
             <a
-              href={profile.resumePath}
+              href={asset(profile.resumePath)}
               download
               className="hidden items-center gap-2 rounded-sm border border-white/20 px-3.5 py-1.5 text-[11px] tracking-[0.16em] text-white/75 uppercase transition-colors hover:border-white/50 hover:text-white sm:inline-flex"
             >
@@ -114,7 +115,7 @@ export function Navbar() {
               </motion.div>
             ))}
             <a
-              href={profile.resumePath}
+              href={asset(profile.resumePath)}
               download
               className="mt-6 inline-flex items-center gap-2 rounded-sm bg-accent px-5 py-2.5 text-xs tracking-[0.16em] text-white uppercase"
             >

@@ -6,11 +6,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { featuredMetrics } from "@/data/metrics";
 import { profile } from "@/data/profile";
+import { asset } from "@/lib/asset";
 
 const ReactPlayer = dynamic(() => import("react-player"), { ssr: false });
 
 /** Drop a real showreel here and the player takes over automatically. */
-const SHOWREEL_SRC = "/media/showreel.mp4";
+const SHOWREEL_SRC = asset("/media/showreel.mp4");
 
 /**
  * "Play Portfolio".

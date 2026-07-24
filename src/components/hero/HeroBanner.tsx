@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TrailerModal } from "./TrailerModal";
 import { profile } from "@/data/profile";
+import { asset } from "@/lib/asset";
 
 export function HeroBanner() {
   const ref = useRef<HTMLDivElement>(null);
@@ -113,7 +114,7 @@ export function HeroBanner() {
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href={profile.resumePath} download>
+              <a href={asset(profile.resumePath)} download>
                 <Download className="size-4" /> Download Resume
               </a>
             </Button>
