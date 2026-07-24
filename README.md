@@ -157,15 +157,47 @@ npm run typecheck
 
 ---
 
-## Deploying to Vercel
+## Live site
+
+**<https://durranianika-ui.github.io/netflix-portfolio/>**
+
+Hosted free on GitHub Pages from the `gh-pages` branch. The site is a fully static
+export (`output: "export"`), so there is no server, no runtime cost, and no usage limit
+to worry about.
+
+### Redeploying after a content change
+
+Edit anything under `src/data/`, then:
 
 ```bash
-git init && git add -A && git commit -m "Initial commit"
+npm run build
 ```
 
-Push to GitHub, then import the repo at [vercel.com/new](https://vercel.com/new).
-Framework preset **Next.js** is detected automatically — no environment variables,
-no build configuration needed.
+```bash
+cd out && git init -b gh-pages && git add -A && git commit -m "Deploy" && git push --force https://github.com/durranianika-ui/netflix-portfolio.git gh-pages
+```
+
+Set `NEXT_PUBLIC_BASE_PATH=/netflix-portfolio` before building, or the asset URLs will
+point at the domain root and the CSS won't load. On PowerShell:
+`$env:NEXT_PUBLIC_BASE_PATH="/netflix-portfolio"`.
+
+### Optional: automate it with GitHub Actions
+
+`.github/workflows/deploy.yml` is written and ready but **not committed** — pushing a
+workflow file needs a token with the `workflow` scope, and the credential on this machine
+doesn't have it. To enable auto-deploy on every push:
+
+```bash
+gh auth login && gh auth refresh -s workflow
+```
+
+Then commit the workflow and switch **Settings → Pages → Source** to *GitHub Actions*.
+
+### Optional: Vercel instead
+
+Import the repo at [vercel.com/new](https://vercel.com/new). If you do, remove
+`output: "export"`, `basePath`, and `trailingSlash` from `next.config.ts` — Vercel serves
+from the domain root and supports the full Next.js runtime.
 
 ---
 
